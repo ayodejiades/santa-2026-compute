@@ -15,14 +15,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1, 2, 3, 4]
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
     steps:
       - uses: actions/checkout@v4
       - name: run triwalk2
         run: |
           nproc
           python3 work/run_triwalk2.py --data-dir work --puzzles-csv work/puzzles.csv \
-            --out-dir out --shard ${{ matrix.shard }} --nshards 5 \
+            --out-dir out --shard ${{ matrix.shard }} --nshards 16 \
             --hours ${{ github.event.inputs.hours }} --seed-base ${{ github.event.inputs.seed }}
       - uses: actions/upload-artifact@v4
         if: always()
