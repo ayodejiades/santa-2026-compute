@@ -1,0 +1,33 @@
+name: triwalk2
+on:
+  workflow_dispatch:
+    inputs:
+      hours:
+        description: "hours per shard (max ~5.5)"
+        default: "5.4"
+      seed:
+        description: "seed base"
+        default: "4000"
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+      - name: run triwalk2
+        run: |
+          nproc
+          python3 work/run_triwalk2.py --data-dir work --puzzles-csv work/puzzles.csv \
+            --out-dir out --shard ${{ matrix.shard }} --nshards 5 \
+            --hours ${{ github.event.inputs.hours }} --seed-base ${{ github.event.inputs.seed }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: out-shard-${{ matrix.shard }}
+          path: |
+            out/best_out.csv
+            out/improvements.jsonl
